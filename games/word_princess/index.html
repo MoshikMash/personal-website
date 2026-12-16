@@ -317,13 +317,16 @@ button:active{transform:scale(.95)}
 const WORLDS = [
   { id:'castle', name:'Princess Castle', emoji:'🏰', unlockStars:0,
     stickers:['👑','👸','🏰','💎','🎀','🪞','🥿','🧚'],
-    words:[['cat','🐱'],['dog','🐶'],['pig','🐷'],['hat','👒'],['sun','☀️'],['cup','🥤'],['bed','🛏️'],['bus','🚌'],['car','🚗'],['egg','🥚'],['bag','👜'],['box','📦']] },
+    words:[['cat','🐱'],['dog','🐶'],['pig','🐷'],['hat','👒'],['sun','☀️'],['cup','🥤'],['bed','🛏️'],['bus','🚌'],['car','🚗'],['egg','🥚'],['bag','👜'],['box','📦'],
+           ['pie','🥧'],['gem','💎'],['bow','🎀'],['cap','🧢'],['map','🗺️'],['hut','🛖'],['rat','🐀'],['ice','🧊']] },
   { id:'meadow', name:'Unicorn Meadow', emoji:'🦄', unlockStars:15,
     stickers:['🦄','🌈','🌸','🦋','⭐','🍓','🧸','🎠'],
-    words:[['sea','🌊'],['cow','🐮'],['bee','🐝'],['fox','🦊'],['owl','🦉'],['ant','🐜'],['key','🔑'],['eye','👁️'],['ear','👂'],['bell','🔔'],['kite','🪁'],['sock','🧦']] },
+    words:[['sea','🌊'],['cow','🐮'],['bee','🐝'],['fox','🦊'],['owl','🦉'],['ant','🐜'],['key','🔑'],['eye','👁️'],['ear','👂'],['bell','🔔'],['kite','🪁'],['sock','🧦'],
+           ['leg','🦵'],['six','6️⃣'],['crab','🦀'],['goat','🐐'],['swan','🦢'],['deer','🦌'],['nest','🪺'],['leaf','🍃']] },
   { id:'icecream', name:'Ice Cream Land', emoji:'🍦', unlockStars:35,
     stickers:['🍦','🍨','🧁','🍩','🍰','🍬','🍫','🥞'],
-    words:[['cake','🎂'],['milk','🥛'],['fish','🐟'],['bird','🐦'],['star','⭐'],['moon','🌙'],['frog','🐸'],['duck','🦆'],['lion','🦁'],['tree','🌳'],['ring','💍'],['bear','🐻']] },
+    words:[['cake','🎂'],['milk','🥛'],['fish','🐟'],['bird','🐦'],['star','⭐'],['moon','🌙'],['frog','🐸'],['duck','🦆'],['lion','🦁'],['tree','🌳'],['ring','💍'],['bear','🐻'],
+           ['rose','🌹'],['wolf','🐺'],['bone','🦴'],['corn','🌽'],['pear','🍐'],['drum','🥁'],['boat','⛵'],['gift','🎁'],['wand','🪄']] },
   { id:'families', name:'Rainbow Families', emoji:'🌈', requires:['icecream'], intro:'p_families',
     stickers:['🌈','🦋','🌷','🐞','🍄','🎈','🪷','🌻'],
     words:[['cat','🐱',{fam:'at'}],['hat','👒',{fam:'at'}],['bat','🦇',{fam:'at'}],
@@ -346,7 +349,7 @@ const WORLDS = [
 const DIGRAPHS=['sh','ch','th','ee','oo'];
 const WORLD_BG={castle:'linear-gradient(145deg,#ffd1e8,#d9c6ff)',meadow:'linear-gradient(145deg,#c9f7e6,#bfe3ff)',icecream:'linear-gradient(145deg,#ffe0c2,#ffc2dc)',families:'linear-gradient(145deg,#fff1b8,#c9f7e6 50%,#d9c6ff)',sounds:'linear-gradient(145deg,#fff3c4,#ffc2dc)',forest:'linear-gradient(145deg,#e3d4ff,#c9f7e6)',lagoon:'linear-gradient(145deg,#bff5f0,#bfe3ff)',challenge:'linear-gradient(145deg,#fff2b3,#ffd8a8)'};
 const IMG_FOR={'I am hot':'hot_face','I am cold':'cold_face','I see mom':'woman','I like cake':'cake','I like milk':'milk','I can run':'runner','I like pink':'pink_heart','I see a dog':'dog','The sun is hot':'sun_face','I see a star':'star','The pig is pink':'pig','I like ice cream':'icecream'};
-const IMG_SET=new Set(["ant", "bag", "bat", "bath", "bear", "bed", "bee", "bell", "bird", "book", "boot", "box", "bus", "cake", "car", "cat", "chair", "cheese", "chick", "cold_face", "cow", "crown", "cup", "dog", "duck", "ear", "ear_icon", "egg", "eye", "fish", "fox", "frog", "hat", "hen", "hot_face", "icecream", "key", "kite", "lion", "log", "man", "milk", "moon", "owl", "pan", "pen", "pet_bird", "pet_bunny", "pet_butterfly", "pet_cat", "pet_dog", "pet_dolphin", "pet_hamster", "pet_lamb", "pet_turtle", "pet_unicorn", "pig", "pink_heart", "place_castle", "ride_horse", "ride_pony", "ring", "runner", "sea", "sheep", "shell", "ship", "sock", "spoon", "star", "sun", "sun_face", "ten", "three", "tooth", "tree", "trophy", "van", "woman", "world_castle", "world_challenge", "world_families", "world_forest", "world_icecream", "world_lagoon", "world_meadow", "world_sounds"]);
+const IMG_SET=new Set(["pie", "gem", "map", "bow", "cap", "rat", "ice", "hut", "leg", "six", "rose", "crab", "goat", "deer", "swan", "wolf", "bone", "corn", "pear", "leaf", "nest", "drum", "boat", "gift", "wand", "ant", "bag", "bat", "bath", "bear", "bed", "bee", "bell", "bird", "book", "boot", "box", "bus", "cake", "car", "cat", "chair", "cheese", "chick", "cold_face", "cow", "crown", "cup", "dog", "duck", "ear", "ear_icon", "egg", "eye", "fish", "fox", "frog", "hat", "hen", "hot_face", "icecream", "key", "kite", "lion", "log", "man", "milk", "moon", "owl", "pan", "pen", "pet_bird", "pet_bunny", "pet_butterfly", "pet_cat", "pet_dog", "pet_dolphin", "pet_hamster", "pet_lamb", "pet_turtle", "pet_unicorn", "pig", "pink_heart", "place_castle", "ride_horse", "ride_pony", "ring", "runner", "sea", "sheep", "shell", "ship", "sock", "spoon", "star", "sun", "sun_face", "ten", "three", "tooth", "tree", "trophy", "van", "woman", "world_castle", "world_challenge", "world_families", "world_forest", "world_icecream", "world_lagoon", "world_meadow", "world_sounds"]);
 function worldIcon(id,emoji){ return IMG_SET.has('world_'+id)?`<img src="img/world_${id}.png" alt="">`:emoji; }
 function imgFor(text){ const k=IMG_FOR[text]||text.toLowerCase(); return IMG_SET.has(k)?'img/'+k+'.png':null; }
 const CHALLENGE_LEN=10;
@@ -370,7 +373,8 @@ function wstat(w,text){ const k=wordKey(w,text); return state.words[k] || (state
 /* a word is "done" at the world's current level once it was spelled there with at most 2 mistakes */
 function isDone(w,text){ return wstat(w,text).best>=wstate(w.id).lvl; }
 function doneCount(w){ return worldWords(w).filter(([t])=>isDone(w,t)).length; }
-function needCount(w){ const n=worldWords(w).length; return Math.max(Math.min(10,n), n-1); }
+/* about ten to twelve words must be spelled well before the world levels up, however many words it holds */
+function needCount(w){ const n=worldWords(w).length; return Math.max(Math.min(10,n), Math.min(n-1,12)); }
 function worldWords(w){ return w.words.concat(state.custom.filter(c=>c.world===w.id).map(c=>[c.word,c.emoji])); }
 function totalStars(){ return Object.values(state.worlds).reduce((a,ws)=>a+(ws.stars||0),0); }
 function requiresOf(w,i){ return w.requires || (i>0?[WORLDS[i-1].id]:[]); }
