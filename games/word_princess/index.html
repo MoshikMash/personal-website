@@ -799,7 +799,8 @@ const SLOTS=[['dress','👗','Dresses'],['top','👚','Tops'],['skirt','🩳','S
 const ITEM={}; ITEMS.forEach(i=>ITEM[i.id]=i);
 /* shop tiers: simple things first, fancier things as she finishes worlds */
 const TIERS=[null,{req:[],label:''},{req:['castle'],label:'Finish 🏰 level 1'},{req:['meadow'],label:'Finish 🦄 level 1'},{req:['icecream'],label:'Finish 🍦 level 1'},{req:['families','sounds'],label:'Finish 🌈 + 🧁 level 1'},{req:['forest','lagoon'],label:'Finish 🍭 + 🧜‍♀️ level 1'}];
-function tierOpen(t){ const T=TIERS[t||1]; return state.unlockedAll || T.req.every(id=>wstate(id).lvl>=1); }
+/* every item can be bought as soon as there are enough stars; tiers only order the shop from simple to fancy */
+function tierOpen(t){ return true; }
 function itemOpen(it){ return it.price===0 || tierOpen(it.tier||1); }
 function shopState(){ return state.shop || (state.shop={owned:['hair_brown','dress_simple'],equipped:{hair:'hair_brown',dress:'dress_simple'},spent:0}); }
 function wallet(){ return totalStars()-shopState().spent; }
@@ -890,7 +891,7 @@ function renderParent(){
   $('customWorld').innerHTML=WORLDS.map(w=>`<option value="${w.id}">${w.emoji} ${w.name}</option>`).join('');
   $('customList').innerHTML=state.custom.map((c,i)=>`<span class="chip">${c.emoji} ${c.word} <button data-i="${i}">✕</button></span>`).join('');
   $('customList').querySelectorAll('button').forEach(b=>b.onclick=()=>{ state.custom.splice(+b.dataset.i,1); save(); renderParent(); });
-  $('shopNote').textContent=`כוכבים לבזבוז: ${wallet()} · פריטים בארון: ${shopState().owned.length} מתוך ${ITEMS.length} · הוצאו עד היום: ${shopState().spent} כוכבים. פריטים פתוחים לקנייה: ${ITEMS.filter(itemOpen).length}. החנות נפתחת בשלבים: פריטים פשוטים מההתחלה, ואחרי סיום רמה 1 בטירה, ביוניקורנים, בגלידה, במשפחות+צלילים וביער+לגונה נפתחים דברים מפוארים יותר, עד כרכרה וטירה.`;
+  $('shopNote').textContent=`כוכבים לבזבוז: ${wallet()} · פריטים בארון: ${shopState().owned.length} מתוך ${ITEMS.length} · הוצאו עד היום: ${shopState().spent} כוכבים. כל הפריטים פתוחים לקנייה, והמחיר בכוכבים הוא המגבלה היחידה. בכל מדף הפריטים מסודרים מהפשוט לזול ועד למפואר ויקר, עד כרכרה וטירה.`;
   fillVoiceSelect(); renderDiag();
 }
 
